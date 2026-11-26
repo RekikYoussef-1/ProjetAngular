@@ -1,27 +1,46 @@
-# Cinelog
+# CineLog
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+CineLog is a small Angular film diary for tracking watched, planned, and dropped
+films. Angular communicates with a local JSON Server REST API; the API stores its
+data in `db.json`, so no separate database is required.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Dashboard statistics and separate Watched, Watchlist, and Dropped routes
+- Film search, genre filtering, and sorting
+- Watchlist due-date warnings
+- Add, edit, and delete films with a validated reactive form
+- Shared HTTP service with API loading and error states
+- Shared film data service, reusable components, custom directives, and pipes
+- Responsive layout with keyboard-visible focus states
 
-## Code scaffolding
+## Development
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Install dependencies. Start the API and Angular in separate terminals:
 
-## Build
+```bash
+npm install
+npm run api
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm start
+```
 
-## Running unit tests
+The app expects JSON Server at `http://localhost:3000`. New, updated, and
+deleted films are persisted to `db.json`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run the unit tests and production build:
 
-## Running end-to-end tests
+```bash
+npm test -- --watch=false
+npm run build
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Project structure
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- `src/app/pages` contains the routed views
+- `src/app/components` contains reusable interface components
+- `src/app/services` contains the shared film data service
+- `src/app/models`, `src/app/directives`, and `src/app/pipes` hold shared types
+  and presentation logic

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Film } from '../../models/film.model';
@@ -20,11 +20,16 @@ import { isOverdueDate } from '../../utils/date.utils';
       [dueDate]="film.dueDate"
       [done]="film.status !== 'watchlist'"
     >
-      <!-- Poster strip -->
       <div
-        class="h-2 rounded-t-2xl"
-        [style.background]="film.posterColor"
-      ></div>
+        class="relative flex h-24 items-end overflow-hidden rounded-t-2xl px-5 py-4"
+        [style.background]="'linear-gradient(135deg, ' + film.posterColor + ', #0f172a)'"
+        aria-hidden="true"
+      >
+        <span class="absolute right-5 top-2 text-5xl opacity-20">🎬</span>
+        <span class="relative text-xs font-bold uppercase tracking-[0.2em] text-white/80">
+          {{ film.year }} · CineLog
+        </span>
+      </div>
 
       <!-- Card body -->
       <div class="flex flex-col flex-1 p-5 gap-3">
@@ -50,6 +55,7 @@ import { isOverdueDate } from '../../utils/date.utils';
           <span
             class="cursor-help"
             [appTooltip]="film.description"
+            tabindex="0"
           >{{ film.description | truncate:90 }}</span>
         </p>
 
@@ -69,7 +75,7 @@ import { isOverdueDate } from '../../utils/date.utils';
           <!-- Rating stars -->
           <div
             class="stars flex gap-0.5"
-            [attr.aria-label]="'Rating: ' + (film.rating ?? 0) + ' out of 5'"
+            [attr.aria-label]="film.rating === null ? 'Not yet rated' : 'Rating: ' + film.rating + ' out of 5'"
           >
             @for (i of [1,2,3,4,5]; track i) {
               <span [class.empty]="!film.rating || i > film.rating">&#9733;</span>
@@ -90,9 +96,24 @@ import { isOverdueDate } from '../../utils/date.utils';
           @if (film.dueDate && film.status === 'watchlist') {
             <span class="text-xs font-medium"
                   [class]="isOverdue ? 'text-red-600' : 'text-teal-500'">
-              {{ isOverdue ? '&#9888; Overdue' : 'Due' }} {{ film.dueDate | date:'MMM d' }}
+              {{ isOverdue ? '⚠ Overdue' : 'Due' }} {{ film.dueDate | date:'MMM d' }}
             </span>
           }
+        </div>
+
+        <div class="flex justify-end gap-2 border-t border-teal-50 pt-3">
+          <a class="btn-secondary px-3 py-1.5 text-xs" [routerLink]="['/films', film.id, 'edit']">
+            Edit
+          </a>
+          <button
+            class="rounded-xl border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700
+                   transition-colors hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
+            type="button"
+            [attr.aria-label]="'Delete ' + film.title"
+            (click)="deleteRequested.emit(film)"
+          >
+            Delete
+          </button>
         </div>
       </div>
     </div>
@@ -100,6 +121,7 @@ import { isOverdueDate } from '../../utils/date.utils';
 })
 export class FilmCardComponent {
   @Input({ required: true }) film!: Film;
+  @Output() deleteRequested = new EventEmitter<Film>();
 
   get isOverdue(): boolean {
     return isOverdueDate(this.film.dueDate, this.film.status !== 'watchlist');

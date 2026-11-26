@@ -1,7 +1,8 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FilmCardComponent } from '../film-card/film-card.component';
 import { Film, WatchStatus, Genre } from '../../models/film.model';
+import { FilmService } from '../../services/film.service';
 
 type SortKey = 'title' | 'year' | 'rating' | 'runtime';
 
@@ -63,7 +64,7 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
       @if (filtered.length > 0) {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           @for (film of filtered; track film.id) {
-            <app-film-card [film]="film" />
+            <app-film-card [film]="film" (deleteRequested)="removeFilm($event)" />
           }
         </div>
       } @else {
@@ -77,9 +78,10 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
   `,
 })
 export class FilmListComponent implements OnChanges {
+  private readonly filmService = inject(FilmService);
+
   @Input() films: Film[] = [];
   @Input() statusFilter: WatchStatus | '' = '';
-  @Output() countChange = new EventEmitter<number>();
 
   genres: Genre[] = ['Drama', 'Comedy', 'Thriller', 'Horror', 'Sci-Fi', 'Action', 'Romance', 'Documentary', 'Animation', 'Crime'];
 
@@ -89,7 +91,7 @@ export class FilmListComponent implements OnChanges {
 
   filtered: Film[] = [];
 
-  ngOnChanges(_changes: SimpleChanges): void {
+  ngOnChanges(): void {
     this.applyFilters();
   }
 
@@ -99,13 +101,25 @@ export class FilmListComponent implements OnChanges {
   }
 
   onGenreFilter(event: Event): void {
-    this.genreFilter = (event.target as HTMLSelectElement).value as Genre | '';
+    const value = (event.target as HTMLSelectElement).value;
+    this.genreFilter = this.genres.find(genre => genre === value) ?? '';
     this.applyFilters();
   }
 
   onSort(event: Event): void {
-    this.sortKey = (event.target as HTMLSelectElement).value as SortKey;
+    const value = (event.target as HTMLSelectElement).value;
+    if (value === 'title' || value === 'year' || value === 'rating' || value === 'runtime') {
+      this.sortKey = value;
+    }
     this.applyFilters();
+  }
+
+  removeFilm(film: Film): void {
+    if (!window.confirm(`Delete "${film.title}" from your diary?`)) return;
+
+    this.filmService.deleteFilm(film.id).subscribe({
+      error: (error: unknown) => console.error('Could not delete film.', error),
+    });
   }
 
   private applyFilters(): void {
@@ -116,7 +130,7 @@ export class FilmListComponent implements OnChanges {
     }
 
     if (this.searchQuery.trim()) {
-      const q = this.searchQuery.toLowerCase();
+      const q = this.searchQuery.trim().toLowerCase();
       result = result.filter(f =>
         f.title.toLowerCase().includes(q) ||
         f.director.toLowerCase().includes(q) ||
@@ -138,7 +152,6 @@ export class FilmListComponent implements OnChanges {
     });
 
     this.filtered = result;
-    this.countChange.emit(this.filtered.length);
   }
 }
 

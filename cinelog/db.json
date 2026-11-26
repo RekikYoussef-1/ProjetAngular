@@ -1,0 +1,231 @@
+{
+  "films": [
+    {
+      "id": 1,
+      "title": "Blade Runner 2049",
+      "director": "Denis Villeneuve",
+      "year": 2017,
+      "genre": "Sci-Fi",
+      "rating": 5,
+      "status": "watched",
+      "watchedDate": "2026-11-16",
+      "dueDate": null,
+      "description": "A young blade runner discovers a long-buried secret and tracks down former blade runner Rick Deckard. A slow-burn neo-noir with astonishing visuals.",
+      "posterColor": "#1e3a5f",
+      "tags": [
+        "neo-noir",
+        "dystopian",
+        "visually-stunning"
+      ],
+      "runtime": 164
+    },
+    {
+      "id": 2,
+      "title": "Parasite",
+      "director": "Bong Joon-ho",
+      "year": 2019,
+      "genre": "Thriller",
+      "rating": 5,
+      "status": "watched",
+      "watchedDate": "2026-10-27",
+      "dueDate": null,
+      "description": "A darkly comic, brilliantly constructed thriller about class and the gap between two families.",
+      "posterColor": "#1a1a2e",
+      "tags": [
+        "social-commentary",
+        "dark-comedy",
+        "palme-dor"
+      ],
+      "runtime": 132
+    },
+    {
+      "id": 3,
+      "title": "Oppenheimer",
+      "director": "Christopher Nolan",
+      "year": 2023,
+      "genre": "Drama",
+      "rating": 4,
+      "status": "watched",
+      "watchedDate": "2026-09-27",
+      "dueDate": null,
+      "description": "The story of J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+      "posterColor": "#2d1b00",
+      "tags": [
+        "historical",
+        "biography",
+        "epic"
+      ],
+      "runtime": 180
+    },
+    {
+      "id": 4,
+      "title": "Everything Everywhere All at Once",
+      "director": "The Daniels",
+      "year": 2022,
+      "genre": "Sci-Fi",
+      "rating": 5,
+      "status": "watched",
+      "watchedDate": "2026-10-12",
+      "dueDate": null,
+      "description": "An immigrant laundromat owner is swept into a multiverse-spanning adventure that becomes a profound family story.",
+      "posterColor": "#3d1a6e",
+      "tags": [
+        "multiverse",
+        "family",
+        "absurd"
+      ],
+      "runtime": 139
+    },
+    {
+      "id": 5,
+      "title": "Past Lives",
+      "director": "Celine Song",
+      "year": 2023,
+      "genre": "Romance",
+      "rating": 4,
+      "status": "watched",
+      "watchedDate": "2026-11-11",
+      "dueDate": null,
+      "description": "Two childhood sweethearts separated for decades reconnect in New York City.",
+      "posterColor": "#1c3444",
+      "tags": [
+        "love",
+        "immigration",
+        "quiet"
+      ],
+      "runtime": 105
+    },
+    {
+      "id": 6,
+      "title": "The Zone of Interest",
+      "director": "Jonathan Glazer",
+      "year": 2023,
+      "genre": "Drama",
+      "rating": 5,
+      "status": "watched",
+      "watchedDate": "2026-11-06",
+      "dueDate": null,
+      "description": "A formally radical film about a family building a life beside Auschwitz.",
+      "posterColor": "#2a3a2a",
+      "tags": [
+        "holocaust",
+        "formal",
+        "harrowing"
+      ],
+      "runtime": 105
+    },
+    {
+      "id": 7,
+      "title": "Dune: Part Two",
+      "director": "Denis Villeneuve",
+      "year": 2024,
+      "genre": "Sci-Fi",
+      "rating": null,
+      "status": "watchlist",
+      "watchedDate": null,
+      "dueDate": "2026-12-01",
+      "description": "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+      "posterColor": "#3d2b00",
+      "tags": [
+        "epic",
+        "sci-fi",
+        "sequel"
+      ],
+      "runtime": 166
+    },
+    {
+      "id": 8,
+      "title": "Saltburn",
+      "director": "Emerald Fennell",
+      "year": 2023,
+      "genre": "Thriller",
+      "rating": null,
+      "status": "watchlist",
+      "watchedDate": null,
+      "dueDate": "2026-11-23",
+      "description": "An Oxford student is drawn into the world of a charming classmate and his eccentric family.",
+      "posterColor": "#1a0a0a",
+      "tags": [
+        "obsession",
+        "class",
+        "dark-twist"
+      ],
+      "runtime": 131
+    },
+    {
+      "id": 9,
+      "title": "Conclave",
+      "director": "Edward Berger",
+      "year": 2024,
+      "genre": "Thriller",
+      "rating": null,
+      "status": "watchlist",
+      "watchedDate": null,
+      "dueDate": "2026-12-10",
+      "description": "A cardinal runs the secret conclave to elect a new Pope in this taut Vatican thriller.",
+      "posterColor": "#1a1030",
+      "tags": [
+        "vatican",
+        "mystery",
+        "political"
+      ],
+      "runtime": 120
+    },
+    {
+      "id": 10,
+      "title": "Anora",
+      "director": "Sean Baker",
+      "year": 2024,
+      "genre": "Comedy",
+      "rating": null,
+      "status": "watchlist",
+      "watchedDate": null,
+      "dueDate": "2026-12-03",
+      "description": "A Brooklyn woman impulsively marries the son of an oligarch in Sean Baker's Palme d'Or winner.",
+      "posterColor": "#3b1a0a",
+      "tags": [
+        "palme-dor",
+        "comedy",
+        "love"
+      ],
+      "runtime": 139
+    },
+    {
+      "id": 11,
+      "title": "Amsterdam",
+      "director": "David O. Russell",
+      "year": 2022,
+      "genre": "Comedy",
+      "rating": 2,
+      "status": "dropped",
+      "watchedDate": "2026-08-28",
+      "dueDate": null,
+      "description": "Three friends witness a murder and uncover a plot, but the film never finds its tone.",
+      "posterColor": "#2a1a0a",
+      "tags": [
+        "disappointing",
+        "historical"
+      ],
+      "runtime": 134
+    },
+    {
+      "id": 12,
+      "title": "Babylon",
+      "director": "Damien Chazelle",
+      "year": 2022,
+      "genre": "Drama",
+      "rating": 3,
+      "status": "dropped",
+      "watchedDate": "2026-07-29",
+      "dueDate": null,
+      "description": "An ambitious, excessive story of Hollywood during the transition to sound.",
+      "posterColor": "#1a0a2a",
+      "tags": [
+        "hollywood",
+        "excess",
+        "jazz"
+      ],
+      "runtime": 189
+    }
+  ]
+}

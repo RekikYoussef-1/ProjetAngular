@@ -17,3 +17,5 @@ export interface Film {
   runtime: number;             // minutes
 }
 
+export type FilmInput = Omit<Film, 'id'>;
+

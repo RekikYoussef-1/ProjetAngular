@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FilmService } from '../../services/film.service';
 import { FilmListComponent } from '../../components/film-list/film-list.component';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'app-dropped-page',
@@ -13,12 +14,14 @@ import { FilmListComponent } from '../../components/film-list/film-list.componen
         <h1 class="text-3xl font-extrabold text-teal-900">✗ Dropped</h1>
         <p class="text-teal-600 mt-1">Films you started but decided not to finish.</p>
       </div>
-      <app-film-list [films]="films" statusFilter="dropped" />
+      <app-film-list [films]="(films$ | async) ?? []" statusFilter="dropped" />
     </div>
   `,
 })
 export class DroppedPageComponent {
   private filmService = inject(FilmService);
-  films = this.filmService.getDropped();
+  films$ = this.filmService.films$.pipe(
+    map(films => films.filter(film => film.status === 'dropped')),
+  );
 }
 

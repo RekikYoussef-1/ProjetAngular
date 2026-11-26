@@ -22,11 +22,8 @@ import { StatsBarComponent } from '../../components/stats-bar/stats-bar.componen
           </p>
         </div>
         <div class="flex gap-3">
-          <a routerLink="/watchlist" class="btn-accent text-sm">
-            ◷ Watchlist
-          </a>
-          <a routerLink="/watched" class="btn-primary text-sm">
-            ✓ All Watched
+          <a routerLink="/films/new" class="btn-primary text-sm">
+            + Add a film
           </a>
         </div>
       </div>
@@ -42,12 +39,12 @@ import { StatsBarComponent } from '../../components/stats-bar/stats-bar.componen
       </div>
 
       <!-- Film list -->
-      <app-film-list [films]="films" />
+      <app-film-list [films]="(films$ | async) ?? []" />
     </div>
   `,
 })
 export class DashboardComponent {
   private filmService = inject(FilmService);
-  films = this.filmService.getAll();
+  films$ = this.filmService.films$;
 }
 

@@ -23,7 +23,11 @@ import {
 export class TooltipDirective implements OnDestroy {
   @Input('appTooltip') tooltipText = '';
 
+  private static nextId = 0;
+  private readonly tooltipId = `app-tooltip-${TooltipDirective.nextId++}`;
   private tooltipEl: HTMLElement | null = null;
+  private isHovering = false;
+  private isFocused = false;
 
   constructor(
     private el: ElementRef<HTMLElement>,
@@ -32,13 +36,34 @@ export class TooltipDirective implements OnDestroy {
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
-    if (!this.tooltipText) return;
-    this.createTooltip();
+    this.isHovering = true;
+    this.updateTooltip();
   }
 
   @HostListener('mouseleave')
   onMouseLeave(): void {
-    this.destroyTooltip();
+    this.isHovering = false;
+    this.updateTooltip();
+  }
+
+  @HostListener('focus')
+  onFocus(): void {
+    this.isFocused = true;
+    this.updateTooltip();
+  }
+
+  @HostListener('blur')
+  onBlur(): void {
+    this.isFocused = false;
+    this.updateTooltip();
+  }
+
+  private updateTooltip(): void {
+    if (this.tooltipText && (this.isHovering || this.isFocused)) {
+      this.createTooltip();
+    } else {
+      this.destroyTooltip();
+    }
   }
 
   private createTooltip(): void {
@@ -46,6 +71,9 @@ export class TooltipDirective implements OnDestroy {
 
     // Create <span> container
     const tooltip: HTMLElement = this.renderer.createElement('span');
+    this.renderer.setAttribute(tooltip, 'id', this.tooltipId);
+    this.renderer.setAttribute(tooltip, 'role', 'tooltip');
+    this.renderer.setAttribute(this.el.nativeElement, 'aria-describedby', this.tooltipId);
 
     // Create text node — no innerHTML!
     const text = this.renderer.createText(this.tooltipText);
@@ -73,6 +101,7 @@ export class TooltipDirective implements OnDestroy {
   private destroyTooltip(): void {
     if (this.tooltipEl) {
       this.renderer.removeChild(this.el.nativeElement, this.tooltipEl);
+      this.renderer.removeAttribute(this.el.nativeElement, 'aria-describedby');
       this.tooltipEl = null;
     }
   }

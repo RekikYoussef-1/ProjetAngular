@@ -1,21 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { FilmService } from './services/film.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent],
-  template: `
-    <div class="min-h-screen bg-teal-50">
-      <app-navbar />
-      <main class="pb-16">
-        <router-outlet />
-      </main>
-      <footer class="border-t border-teal-100 bg-white py-5 text-center text-sm text-teal-400">
-        CineLog — Your personal film diary &middot; Built with Angular 17 + Tailwind CSS
-      </footer>
-    </div>
-  `,
+  imports: [CommonModule, RouterOutlet, NavbarComponent],
+  templateUrl: './app.component.html',
 })
-export class AppComponent {}
+export class AppComponent implements OnInit {
+  private readonly filmService = inject(FilmService);
+  readonly loading$ = this.filmService.loading$;
+  readonly error$ = this.filmService.error$;
+
+  ngOnInit(): void {
+    this.loadFilms();
+  }
+
+  loadFilms(): void {
+    this.filmService.loadFilms().subscribe({
+      error: (error: unknown) => console.error('Film request failed.', error),
+    });
+  }
+}
