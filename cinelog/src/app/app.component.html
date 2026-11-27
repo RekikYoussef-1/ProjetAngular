@@ -1,7 +1,7 @@
-<div class="min-h-screen bg-teal-50">
+<div class="min-h-screen bg-slate-50">
   <app-navbar />
   @if (loading$ | async) {
-    <p class="bg-teal-100 px-4 py-2 text-center text-sm font-medium text-teal-800" role="status">
+    <p class="bg-indigo-50 px-4 py-2.5 text-center text-sm font-medium text-indigo-700" role="status">
       Loading your film diary…
     </p>
   }
@@ -11,11 +11,11 @@
       <button class="font-bold underline" type="button" (click)="loadFilms()">Try again</button>
     </div>
   }
-  <main class="pb-16">
+  <main class="pt-6 pb-20">
     <router-outlet />
   </main>
-  <footer class="border-t border-teal-100 bg-white px-4 py-6 text-center">
-    <p class="font-semibold text-teal-800">CineLog</p>
-    <p class="mt-1 text-sm text-teal-500">A little space for your movie memories.</p>
+  <footer class="border-t border-slate-200 bg-white px-4 py-8 text-center">
+    <p class="font-semibold text-slate-800">CineLog</p>
+    <p class="mt-1 text-sm text-slate-400">A little space for your movie memories.</p>
   </footer>
 </div>

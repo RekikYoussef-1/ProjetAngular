@@ -18,20 +18,20 @@ import { FilmService } from '../../services/film.service';
   imports: [CommonModule, ReactiveFormsModule, RouterModule],
   template: `
     <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <a routerLink="/" class="text-sm font-semibold text-teal-700 hover:text-teal-900">← Back to films</a>
-      <h1 class="mt-4 text-3xl font-extrabold text-teal-900">{{ isEditing ? 'Edit film' : 'Add a film' }}</h1>
-      <p class="mt-1 text-teal-600">Keep the details that make this film memorable.</p>
+      <a routerLink="/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← Back to films</a>
+      <h1 class="mt-5 text-3xl font-extrabold text-slate-900">{{ isEditing ? 'Edit film' : 'Add a film' }}</h1>
+      <p class="mt-2 text-slate-500">Keep the details that make this film memorable.</p>
 
       @if (loadError) {
         <p class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
           {{ loadError }}
         </p>
       } @else if (loadingFilm) {
-        <p class="mt-5 text-teal-700" role="status">Loading film details…</p>
+        <p class="mt-5 text-slate-600" role="status">Loading film details…</p>
       } @else {
-        <form class="card mt-6 space-y-5 p-5 sm:p-7" [formGroup]="form" (ngSubmit)="save()">
+        <form class="card mt-8 space-y-6 p-6 sm:p-8" [formGroup]="form" (ngSubmit)="save()">
           <div class="grid gap-5 sm:grid-cols-2">
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Title <span class="text-red-600">*</span>
               <input class="input mt-1" formControlName="title" maxlength="100" autocomplete="off">
               @if (form.controls.title.touched && form.controls.title.invalid) {
@@ -39,7 +39,7 @@ import { FilmService } from '../../services/film.service';
               }
             </label>
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Director <span class="text-red-600">*</span>
               <input class="input mt-1" formControlName="director" maxlength="100" autocomplete="off">
               @if (form.controls.director.touched && form.controls.director.invalid) {
@@ -47,7 +47,7 @@ import { FilmService } from '../../services/film.service';
               }
             </label>
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Release year <span class="text-red-600">*</span>
               <input class="input mt-1" type="number" formControlName="year" min="1888" [max]="maxYear">
               @if (form.controls.year.touched && form.controls.year.invalid) {
@@ -55,7 +55,7 @@ import { FilmService } from '../../services/film.service';
               }
             </label>
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Genre <span class="text-red-600">*</span>
               <select class="input mt-1" formControlName="genre">
                 @for (genre of genres; track genre) {
@@ -64,7 +64,7 @@ import { FilmService } from '../../services/film.service';
               </select>
             </label>
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Status <span class="text-red-600">*</span>
               <select class="input mt-1" formControlName="status">
                 <option value="watchlist">Want to watch</option>
@@ -74,14 +74,14 @@ import { FilmService } from '../../services/film.service';
             </label>
 
             @if (form.controls.status.value === 'watched') {
-              <label class="block text-sm font-semibold text-teal-800">
+              <label class="block text-sm font-semibold text-slate-700">
                 Rating (1–5)
                 <input class="input mt-1" type="number" formControlName="rating" min="1" max="5" step="1">
                 @if (form.controls.rating.touched && form.controls.rating.invalid) {
                   <span class="mt-1 block text-xs text-red-700">Rating must be between 1 and 5.</span>
                 }
               </label>
-              <label class="block text-sm font-semibold text-teal-800">
+              <label class="block text-sm font-semibold text-slate-700">
                 Date watched
                 <input class="input mt-1" type="date" formControlName="watchedDate" [max]="today()">
                 @if (form.controls.watchedDate.touched && form.controls.watchedDate.hasError('futureDate')) {
@@ -91,13 +91,13 @@ import { FilmService } from '../../services/film.service';
             }
 
             @if (form.controls.status.value === 'watchlist') {
-              <label class="block text-sm font-semibold text-teal-800">
+              <label class="block text-sm font-semibold text-slate-700">
                 Planned watch date
                 <input class="input mt-1" type="date" formControlName="dueDate">
               </label>
             }
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Runtime (minutes) <span class="text-red-600">*</span>
               <input class="input mt-1" type="number" formControlName="runtime" min="1" max="600">
               @if (form.controls.runtime.touched && form.controls.runtime.invalid) {
@@ -105,24 +105,24 @@ import { FilmService } from '../../services/film.service';
               }
             </label>
 
-            <label class="block text-sm font-semibold text-teal-800">
+            <label class="block text-sm font-semibold text-slate-700">
               Poster accent
-              <input class="mt-2 block h-10 w-16 cursor-pointer rounded-lg border border-teal-200 bg-white p-1"
+              <input class="mt-2 block h-10 w-16 cursor-pointer rounded-lg border border-slate-300 bg-white p-1"
                      type="color" formControlName="posterColor">
             </label>
           </div>
 
-          <label class="block text-sm font-semibold text-teal-800">
+          <label class="block text-sm font-semibold text-slate-700">
             Description
             <textarea class="input mt-1 min-h-24 resize-y" formControlName="description" maxlength="600"></textarea>
           </label>
 
-          <label class="block text-sm font-semibold text-teal-800">
-            Tags <span class="font-normal text-teal-500">(comma-separated)</span>
+          <label class="block text-sm font-semibold text-slate-700">
+            Tags <span class="font-normal text-slate-400">(comma-separated)</span>
             <input class="input mt-1" formControlName="tags" placeholder="comfort-watch, sci-fi">
           </label>
 
-          <div class="flex flex-wrap justify-end gap-3 border-t border-teal-100 pt-5">
+          <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-6">
             <a routerLink="/" class="btn-secondary">Cancel</a>
             <button class="btn-primary" type="submit" [disabled]="saving || form.invalid">
               {{ saving ? 'Saving…' : isEditing ? 'Save changes' : 'Add film' }}

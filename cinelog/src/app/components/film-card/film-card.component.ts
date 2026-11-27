@@ -36,11 +36,11 @@ import { isOverdueDate } from '../../utils/date.utils';
         <!-- Header row -->
         <div class="flex items-start justify-between gap-2">
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-teal-900 text-base leading-tight truncate"
+            <h3 class="font-bold text-slate-900 text-base leading-tight truncate"
                 [title]="film.title">
               {{ film.title }}
             </h3>
-            <p class="text-xs text-teal-600 mt-0.5">
+            <p class="text-xs text-slate-500 mt-0.5">
               {{ film.director }} &middot; {{ film.year }}
             </p>
           </div>
@@ -51,7 +51,7 @@ import { isOverdueDate } from '../../utils/date.utils';
         </div>
 
         <!-- Description with tooltip (TooltipDirective on host span) -->
-        <p class="text-sm text-teal-700 leading-relaxed">
+        <p class="text-sm text-slate-600 leading-relaxed">
           <span
             class="cursor-help"
             [appTooltip]="film.description"
@@ -63,7 +63,7 @@ import { isOverdueDate } from '../../utils/date.utils';
         @if (film.tags.length) {
           <div class="flex flex-wrap gap-1.5">
             @for (tag of film.tags; track tag) {
-              <span class="badge bg-teal-50 text-teal-600 border border-teal-200">
+              <span class="badge bg-slate-100 text-slate-600 border border-slate-200">
                 #{{ tag }}
               </span>
             }
@@ -71,7 +71,7 @@ import { isOverdueDate } from '../../utils/date.utils';
         }
 
         <!-- Footer row -->
-        <div class="flex items-center justify-between mt-auto pt-2 border-t border-teal-50">
+        <div class="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
           <!-- Rating stars -->
           <div
             class="stars flex gap-0.5"
@@ -83,7 +83,7 @@ import { isOverdueDate } from '../../utils/date.utils';
           </div>
 
           <!-- Runtime -->
-          <span class="text-xs text-teal-500 font-medium">
+          <span class="text-xs text-slate-400 font-medium">
             {{ film.runtime | runtime }}
           </span>
         </div>
@@ -95,13 +95,13 @@ import { isOverdueDate } from '../../utils/date.utils';
           </span>
           @if (film.dueDate && film.status === 'watchlist') {
             <span class="text-xs font-medium"
-                  [class]="isOverdue ? 'text-red-600' : 'text-teal-500'">
+                  [class]="isOverdue ? 'text-red-600' : 'text-slate-500'">
               {{ isOverdue ? '⚠ Overdue' : 'Due' }} {{ film.dueDate | date:'MMM d' }}
             </span>
           }
         </div>
 
-        <div class="flex justify-end gap-2 border-t border-teal-50 pt-3">
+        <div class="flex justify-end gap-2 border-t border-slate-100 pt-3">
           <a class="btn-secondary px-3 py-1.5 text-xs" [routerLink]="['/films', film.id, 'edit']">
             Edit
           </a>
@@ -130,7 +130,7 @@ export class FilmCardComponent {
   get genreBadgeClass(): string {
     const map: Record<string, string> = {
       'Sci-Fi':      'bg-indigo-100 text-indigo-700',
-      'Drama':       'bg-teal-100 text-teal-700',
+      'Drama':       'bg-emerald-100 text-emerald-700',
       'Thriller':    'bg-orange-100 text-orange-700',
       'Horror':      'bg-red-100 text-red-700',
       'Comedy':      'bg-yellow-100 text-yellow-700',
@@ -140,12 +140,12 @@ export class FilmCardComponent {
       'Crime':       'bg-gray-100 text-gray-700',
       'Action':      'bg-red-100 text-red-700',
     };
-    return map[this.film.genre] ?? 'bg-teal-100 text-teal-700';
+    return map[this.film.genre] ?? 'bg-slate-100 text-slate-700';
   }
 
   get statusBadgeClass(): string {
     const map: Record<string, string> = {
-      watched:   'bg-teal-100 text-teal-700',
+      watched:   'bg-emerald-100 text-emerald-700',
       watchlist: 'bg-orange-100 text-orange-700',
       dropped:   'bg-gray-100 text-gray-500',
     };

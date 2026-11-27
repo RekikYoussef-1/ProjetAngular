@@ -54,7 +54,7 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
       </div>
 
       <!-- Results count -->
-      <p class="text-sm text-teal-600">
+      <p class="text-sm text-slate-500">
         {{ filtered.length }} film{{ filtered.length === 1 ? '' : 's' }}
         @if (statusFilter) { · <strong>{{ statusFilter }}</strong> }
         @if (searchQuery) { · matching "<em>{{ searchQuery }}</em>" }
@@ -70,8 +70,8 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
       } @else {
         <div class="card p-12 text-center">
           <p class="text-4xl mb-3">🎬</p>
-          <p class="text-teal-600 font-medium">No films found</p>
-          <p class="text-sm text-teal-400 mt-1">Try adjusting your search or filters</p>
+          <p class="text-slate-600 font-medium">No films found</p>
+          <p class="text-sm text-slate-400 mt-1">Try adjusting your search or filters</p>
         </div>
       }
     </div>

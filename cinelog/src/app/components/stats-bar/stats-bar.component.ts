@@ -11,9 +11,9 @@ import { map } from 'rxjs';
     @if (stats$ | async; as stats) {
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 animate-fade-in">
         @for (stat of stats; track stat.label) {
-          <div class="card p-4 text-center">
-            <div class="text-2xl font-extrabold text-teal-700">{{ stat.value }}</div>
-            <div class="text-xs text-teal-500 mt-0.5 font-medium uppercase tracking-wide">{{ stat.label }}</div>
+          <div class="card p-5 text-center hover:shadow-md transition-shadow duration-200">
+            <div class="text-2xl font-extrabold text-indigo-600">{{ stat.value }}</div>
+            <div class="text-xs text-slate-400 mt-1 font-medium uppercase tracking-wide">{{ stat.label }}</div>
           </div>
         }
       </div>

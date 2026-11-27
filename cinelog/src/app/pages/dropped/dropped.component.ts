@@ -9,10 +9,10 @@ import { map } from 'rxjs';
   standalone: true,
   imports: [CommonModule, FilmListComponent],
   template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div>
-        <h1 class="text-3xl font-extrabold text-teal-900">✗ Dropped</h1>
-        <p class="text-teal-600 mt-1">Films you started but decided not to finish.</p>
+        <h1 class="text-3xl font-extrabold text-slate-900">✗ Dropped</h1>
+        <p class="text-slate-500 mt-2">Films you started but decided not to finish.</p>
       </div>
       <app-film-list [films]="(films$ | async) ?? []" statusFilter="dropped" />
     </div>
