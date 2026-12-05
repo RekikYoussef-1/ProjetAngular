@@ -5,10 +5,12 @@ import {
   FormBuilder,
   ReactiveFormsModule,
   ValidationErrors,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { finalize } from 'rxjs';
+import { CanDeactivateForm } from '../../core/guards/unsaved-changes.guard';
 import { Film, FilmInput, Genre, WatchStatus } from '../../models/film.model';
 import { FilmService } from '../../services/film.service';
 
@@ -21,6 +23,9 @@ import { FilmService } from '../../services/film.service';
       <a routerLink="/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← Back to films</a>
       <h1 class="mt-5 text-3xl font-extrabold text-slate-900">{{ isEditing ? 'Edit film' : 'Add a film' }}</h1>
       <p class="mt-2 text-slate-500">Keep the details that make this film memorable.</p>
+      <a routerLink="/films/template-form" class="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+        Open the template-driven form demo
+      </a>
 
       @if (loadError) {
         <p class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
@@ -87,6 +92,9 @@ import { FilmService } from '../../services/film.service';
                 @if (form.controls.watchedDate.touched && form.controls.watchedDate.hasError('futureDate')) {
                   <span class="mt-1 block text-xs text-red-700">A watch date cannot be in the future.</span>
                 }
+                @if (form.controls.watchedDate.touched && form.hasError('watchedDateRequired')) {
+                  <span class="mt-1 block text-xs text-red-700">Enter the date you watched this film.</span>
+                }
               </label>
             }
 
@@ -133,7 +141,7 @@ import { FilmService } from '../../services/film.service';
     </div>
   `,
 })
-export class FilmFormPageComponent implements OnInit {
+export class FilmFormPageComponent implements OnInit, CanDeactivateForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly filmService = inject(FilmService);
   private readonly route = inject(ActivatedRoute);
@@ -176,7 +184,7 @@ export class FilmFormPageComponent implements OnInit {
       Validators.min(1),
       Validators.max(600),
     ]),
-  });
+  }, { validators: watchedDateRequired });
 
   id: number | null = null;
   loadingFilm = false;
@@ -185,6 +193,11 @@ export class FilmFormPageComponent implements OnInit {
 
   get isEditing(): boolean {
     return this.id !== null;
+  }
+
+  canDeactivate(): boolean {
+    if (this.saving) return false;
+    return !this.form.dirty || window.confirm('You have unsaved changes. Leave this page?');
   }
 
   ngOnInit(): void {
@@ -227,9 +240,7 @@ export class FilmFormPageComponent implements OnInit {
       genre: values.genre,
       rating: values.status === 'watched' ? values.rating : null,
       status: values.status,
-      watchedDate: values.status === 'watched'
-        ? values.watchedDate || this.today()
-        : null,
+      watchedDate: values.status === 'watched' ? values.watchedDate : null,
       dueDate: values.status === 'watchlist' ? values.dueDate || null : null,
       description: values.description.trim(),
       posterColor: values.posterColor,
@@ -243,7 +254,10 @@ export class FilmFormPageComponent implements OnInit {
       : this.filmService.updateFilm(this.id, film);
 
     request.pipe(finalize(() => this.saving = false)).subscribe({
-      next: () => void this.router.navigate(['/']),
+      next: () => {
+        this.form.markAsPristine();
+        void this.router.navigate(['/']);
+      },
       error: (error: unknown) => console.error('Could not save film.', error),
     });
   }
@@ -288,6 +302,14 @@ export class FilmFormPageComponent implements OnInit {
     return localDateString(new Date());
   }
 }
+
+const watchedDateRequired: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const isWatched = control.get('status')?.value === 'watched';
+  const watchedDate = control.get('watchedDate')?.value;
+  return isWatched && (typeof watchedDate !== 'string' || !watchedDate.trim())
+    ? { watchedDateRequired: true }
+    : null;
+};
 
 function notInFuture(control: AbstractControl<string>): ValidationErrors | null {
   if (!control.value) return null;

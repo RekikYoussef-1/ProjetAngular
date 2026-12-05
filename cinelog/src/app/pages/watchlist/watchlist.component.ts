@@ -1,8 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FilmService } from '../../services/film.service';
 import { FilmListComponent } from '../../components/film-list/film-list.component';
-import { map } from 'rxjs';
 
 @Component({
   selector: 'app-watchlist-page',
@@ -16,14 +15,12 @@ import { map } from 'rxjs';
           Films you plan to watch.
         </p>
       </div>
-      <app-film-list [films]="(films$ | async) ?? []" statusFilter="watchlist" />
+      <app-film-list [films]="films()" statusFilter="watchlist" />
     </div>
   `,
 })
 export class WatchlistPageComponent {
-  private filmService = inject(FilmService);
-  films$ = this.filmService.films$.pipe(
-    map(films => films.filter(film => film.status === 'watchlist')),
-  );
+  private readonly filmService = inject(FilmService);
+  readonly films = computed(() => this.filmService.films().filter(film => film.status === 'watchlist'));
 }
 

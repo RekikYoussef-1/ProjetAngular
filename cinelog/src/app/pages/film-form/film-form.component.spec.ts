@@ -52,4 +52,22 @@ describe('FilmFormPageComponent', () => {
     expect(component.form.controls.title.invalid).toBeTrue();
     expect(component.form.controls.watchedDate.hasError('futureDate')).toBeTrue();
   });
+
+  it('requires a watched date when the film status is watched', () => {
+    component.form.controls.status.setValue('watched');
+
+    expect(component.form.hasError('watchedDateRequired')).toBeTrue();
+
+    component.form.controls.watchedDate.setValue(component.today());
+    expect(component.form.hasError('watchedDateRequired')).toBeFalse();
+  });
+
+  it('asks before leaving a modified form', () => {
+    component.form.controls.title.setValue('Changed title');
+    component.form.markAsDirty();
+    spyOn(window, 'confirm').and.returnValue(false);
+
+    expect(component.canDeactivate()).toBeFalse();
+    expect(window.confirm).toHaveBeenCalled();
+  });
 });

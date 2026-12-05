@@ -42,49 +42,41 @@ describe('FilmService', () => {
   afterEach(() => http.verify());
 
   it('loads films and exposes them to shared subscribers', () => {
-    let currentFilms: Film[] = [];
-    service.films$.subscribe(films => currentFilms = films);
-
     service.loadFilms().subscribe();
     const request = http.expectOne('http://localhost:3000/films');
     expect(request.request.method).toBe('GET');
     request.flush([film]);
 
-    expect(currentFilms).toEqual([film]);
+    expect(service.films()).toEqual([film]);
   });
 
   it('creates, updates, and deletes films through the REST API', () => {
     const input: FilmInput = { ...film, title: 'New title' };
-    let currentFilms: Film[] = [];
-    service.films$.subscribe(films => currentFilms = films);
 
     service.addFilm(input).subscribe();
     const createRequest = http.expectOne('http://localhost:3000/films');
     expect(createRequest.request.method).toBe('POST');
     createRequest.flush({ ...input, id: 2 });
-    expect(currentFilms.map(item => item.id)).toEqual([2]);
+    expect(service.films().map(item => item.id)).toEqual([2]);
 
     service.updateFilm(2, { ...input, title: 'Updated title' }).subscribe();
     const updateRequest = http.expectOne('http://localhost:3000/films/2');
-    expect(updateRequest.request.method).toBe('PUT');
+    expect(updateRequest.request.method).toBe('PATCH');
     updateRequest.flush({ ...input, id: 2, title: 'Updated title' });
-    expect(currentFilms[0].title).toBe('Updated title');
+    expect(service.films()[0].title).toBe('Updated title');
 
     service.deleteFilm(2).subscribe();
     const deleteRequest = http.expectOne('http://localhost:3000/films/2');
     expect(deleteRequest.request.method).toBe('DELETE');
     deleteRequest.flush(null);
-    expect(currentFilms).toEqual([]);
+    expect(service.films()).toEqual([]);
   });
 
   it('exposes an actionable message when the API cannot be reached', () => {
-    let message: string | null = null;
-    service.error$.subscribe(error => message = error);
-
     service.loadFilms().subscribe({ error: () => undefined });
     http.expectOne('http://localhost:3000/films').error(new ProgressEvent('error'));
 
-    expect(message).toContain('npm run api');
+    expect(service.error()).toContain('npm run api');
   });
 
   it('calculates empty and populated statistics correctly', () => {

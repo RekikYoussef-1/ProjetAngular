@@ -12,8 +12,8 @@ import { FilmService } from './services/film.service';
 })
 export class AppComponent implements OnInit {
   private readonly filmService = inject(FilmService);
-  readonly loading$ = this.filmService.loading$;
-  readonly error$ = this.filmService.error$;
+  readonly loading = this.filmService.loading;
+  readonly error = this.filmService.error;
 
   ngOnInit(): void {
     this.loadFilms();

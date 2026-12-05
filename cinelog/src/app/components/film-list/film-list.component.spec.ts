@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FilmListComponent } from './film-list.component';
 import { Film } from '../../models/film.model';
 import { FilmService } from '../../services/film.service';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 
 describe('FilmListComponent', () => {
   let fixture: ComponentFixture<FilmListComponent>;
@@ -49,5 +49,24 @@ describe('FilmListComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Blade Runner 2049');
     expect(fixture.nativeElement.textContent).toContain('1 film');
+  });
+
+  it('persists search in query parameters', () => {
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigate').and.returnValue(Promise.resolve(true));
+    const search = fixture.nativeElement.querySelector(
+      '[aria-label="Search films"]',
+    ) as HTMLInputElement;
+    search.value = 'Blade';
+    search.dispatchEvent(new Event('input'));
+
+    expect(navigate).toHaveBeenCalledWith(
+      [],
+      jasmine.objectContaining({
+        queryParams: jasmine.objectContaining({ q: 'Blade' }),
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      }),
+    );
   });
 });

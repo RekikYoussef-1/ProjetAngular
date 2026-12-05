@@ -1,5 +1,7 @@
-import { Component, Input, OnChanges, inject } from '@angular/core';
+import { Component, DestroyRef, Input, OnChanges, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FilmCardComponent } from '../film-card/film-card.component';
 import { Film, WatchStatus, Genre } from '../../models/film.model';
 import { FilmService } from '../../services/film.service';
@@ -9,7 +11,7 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
 @Component({
   selector: 'app-film-list',
   standalone: true,
-  imports: [CommonModule, FilmCardComponent],
+  imports: [CommonModule, RouterModule, FilmCardComponent],
   template: `
     <div class="space-y-4">
       <!-- Toolbar -->
@@ -77,8 +79,11 @@ type SortKey = 'title' | 'year' | 'rating' | 'runtime';
     </div>
   `,
 })
-export class FilmListComponent implements OnChanges {
+export class FilmListComponent implements OnChanges, OnInit {
   private readonly filmService = inject(FilmService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   @Input() films: Film[] = [];
   @Input() statusFilter: WatchStatus | '' = '';
@@ -95,15 +100,31 @@ export class FilmListComponent implements OnChanges {
     this.applyFilters();
   }
 
+  ngOnInit(): void {
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        this.searchQuery = params.get('q') ?? '';
+        this.genreFilter = this.genres.find(genre => genre === params.get('genre')) ?? '';
+        const sort = params.get('sort');
+        this.sortKey = sort === 'year' || sort === 'rating' || sort === 'runtime'
+          ? sort
+          : 'title';
+        this.applyFilters();
+      });
+  }
+
   onSearch(event: Event): void {
     this.searchQuery = (event.target as HTMLInputElement).value;
     this.applyFilters();
+    this.updateQueryParams();
   }
 
   onGenreFilter(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.genreFilter = this.genres.find(genre => genre === value) ?? '';
     this.applyFilters();
+    this.updateQueryParams();
   }
 
   onSort(event: Event): void {
@@ -112,6 +133,7 @@ export class FilmListComponent implements OnChanges {
       this.sortKey = value;
     }
     this.applyFilters();
+    this.updateQueryParams();
   }
 
   removeFilm(film: Film): void {
@@ -152,6 +174,19 @@ export class FilmListComponent implements OnChanges {
     });
 
     this.filtered = result;
+  }
+
+  private updateQueryParams(): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        q: this.searchQuery.trim() || null,
+        genre: this.genreFilter || null,
+        sort: this.sortKey === 'title' ? null : this.sortKey,
+      },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 }
 

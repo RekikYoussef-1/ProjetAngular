@@ -1,11 +1,11 @@
 <div class="min-h-screen bg-slate-50">
   <app-navbar />
-  @if (loading$ | async) {
+  @if (loading()) {
     <p class="bg-indigo-50 px-4 py-2.5 text-center text-sm font-medium text-indigo-700" role="status">
       Loading your film diary…
     </p>
   }
-  @if (error$ | async; as error) {
+  @if (error(); as error) {
     <div class="flex flex-wrap items-center justify-center gap-3 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
       <span>{{ error }}</span>
       <button class="font-bold underline" type="button" (click)="loadFilms()">Try again</button>

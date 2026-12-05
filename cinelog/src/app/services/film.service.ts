@@ -1,7 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import {
-  BehaviorSubject,
   MonoTypeOperatorFunction,
   Observable,
   catchError,
@@ -15,22 +14,22 @@ import { Film, FilmInput } from '../models/film.model';
 export class FilmService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:3000/films';
-  private readonly filmsState = new BehaviorSubject<Film[]>([]);
-  private readonly loadingState = new BehaviorSubject(false);
-  private readonly errorState = new BehaviorSubject<string | null>(null);
+  private readonly filmsState = signal<Film[]>([]);
+  private readonly loadingState = signal(false);
+  private readonly errorState = signal<string | null>(null);
 
-  readonly films$ = this.filmsState.asObservable();
-  readonly loading$ = this.loadingState.asObservable();
-  readonly error$ = this.errorState.asObservable();
+  readonly films = this.filmsState.asReadonly();
+  readonly loading = this.loadingState.asReadonly();
+  readonly error = this.errorState.asReadonly();
 
   loadFilms(): Observable<Film[]> {
-    this.loadingState.next(true);
+    this.loadingState.set(true);
     this.clearError();
 
     return this.http.get<Film[]>(this.apiUrl).pipe(
-      tap(films => this.filmsState.next(films)),
+      tap(films => this.filmsState.set(films)),
       this.handleError('Could not load films.'),
-      finalize(() => this.loadingState.next(false)),
+      finalize(() => this.loadingState.set(false)),
     );
   }
 
@@ -44,17 +43,17 @@ export class FilmService {
   addFilm(film: FilmInput): Observable<Film> {
     this.clearError();
     return this.http.post<Film>(this.apiUrl, film).pipe(
-      tap(created => this.filmsState.next([...this.filmsState.value, created])),
+      tap(created => this.filmsState.update(films => [...films, created])),
       this.handleError('Could not add this film.'),
     );
   }
 
   updateFilm(id: number, film: FilmInput): Observable<Film> {
     this.clearError();
-    return this.http.put<Film>(`${this.apiUrl}/${id}`, { ...film, id }).pipe(
+    return this.http.patch<Film>(`${this.apiUrl}/${id}`, film).pipe(
       tap(updated => {
-        this.filmsState.next(
-          this.filmsState.value.map(current => current.id === id ? updated : current),
+        this.filmsState.update(
+          films => films.map(current => current.id === id ? updated : current),
         );
       }),
       this.handleError('Could not update this film.'),
@@ -64,14 +63,12 @@ export class FilmService {
   deleteFilm(id: number): Observable<void> {
     this.clearError();
     return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
-      tap(() => {
-        this.filmsState.next(this.filmsState.value.filter(film => film.id !== id));
-      }),
+      tap(() => this.filmsState.update(films => films.filter(film => film.id !== id))),
       this.handleError('Could not delete this film.'),
     );
   }
 
-  getStats(films: Film[] = this.filmsState.value) {
+  getStats(films: Film[] = this.films()) {
     const watched = films.filter(film => film.status === 'watched');
     const ratings = watched
       .map(film => film.rating)
@@ -91,7 +88,7 @@ export class FilmService {
   }
 
   clearError(): void {
-    this.errorState.next(null);
+    this.errorState.set(null);
   }
 
   private handleError<T>(message: string): MonoTypeOperatorFunction<T> {
@@ -99,7 +96,7 @@ export class FilmService {
       const userMessage = error instanceof HttpErrorResponse && error.status === 0
         ? 'Cannot reach the film API. Start it with "npm run api" and try again.'
         : message;
-      this.errorState.next(userMessage);
+      this.errorState.set(userMessage);
       return throwError(() => error);
     });
   }

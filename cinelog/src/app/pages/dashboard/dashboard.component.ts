@@ -39,12 +39,11 @@ import { StatsBarComponent } from '../../components/stats-bar/stats-bar.componen
       </div>
 
       <!-- Film list -->
-      <app-film-list [films]="(films$ | async) ?? []" />
+      <app-film-list [films]="films()" />
     </div>
   `,
 })
 export class DashboardComponent {
-  private filmService = inject(FilmService);
-  films$ = this.filmService.films$;
+  readonly films = inject(FilmService).films;
 }
 
