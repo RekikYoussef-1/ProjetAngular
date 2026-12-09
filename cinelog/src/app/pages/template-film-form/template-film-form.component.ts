@@ -28,7 +28,6 @@ interface TemplateFilmDraft {
         ← Back to the reactive form
       </a>
       <h1 class="mt-5 text-3xl font-extrabold text-slate-900">Template-driven form demo</h1>
-      <p class="mt-2 text-slate-500">A compact film form using ngForm and ngModel.</p>
 
       @if (successMessage) {
         <p class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800" role="status">

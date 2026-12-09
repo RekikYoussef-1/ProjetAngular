@@ -169,7 +169,7 @@
         "mystery",
         "political"
       ],
-      "runtime": 120
+      "runtime": 89
     },
     {
       "id": 10,
@@ -214,9 +214,9 @@
       "director": "Damien Chazelle",
       "year": 2022,
       "genre": "Drama",
-      "rating": 3,
+      "rating": null,
       "status": "dropped",
-      "watchedDate": "2026-07-29",
+      "watchedDate": null,
       "dueDate": null,
       "description": "An ambitious, excessive story of Hollywood during the transition to sound.",
       "posterColor": "#1a0a2a",
@@ -225,7 +225,7 @@
         "excess",
         "jazz"
       ],
-      "runtime": 189
+      "runtime": 170
     }
   ]
 }
